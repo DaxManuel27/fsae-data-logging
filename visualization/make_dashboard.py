@@ -6,6 +6,8 @@ Usage (from the repo root):
 
 Writes visualization/grafana/dashboards/<dbc name>-signals.json. Grafana's file provisioning
 picks it up within 30 s, under Dashboards -> FSAE. Re-run it whenever the DBC changes.
+Also writes web/data/signals.json: the signal list the telemetry site (web/) draws, with each
+signal's Grafana panel id so the site can link to it. Pass --signals-out "" to skip it.
 
 Layout: one row per CAN message, one time-series panel per signal, and a "session"
 dropdown at the top listing every session loaded by bin_to_influx.py.
@@ -22,6 +24,7 @@ import cantools
 import numpy as np
 
 DATASOURCE = {"type": "influxdb", "uid": "influxdb-data-logging"}
+REPO_ROOT = Path(__file__).resolve().parent.parent
 SKIP_SIGNALS = {"Seq"}   # sim sequence counter, not loaded into InfluxDB
 PANEL_W, PANEL_H = 12, 8  # two panels per row (Grafana grid is 24 wide)
 
@@ -67,7 +70,9 @@ def run_defaults(path):
 
 
 def build_dashboard(db, title, uid, run=None):
+    """Grafana dashboard JSON, and the signal list for web/ (same ids, same order)."""
     panels, panel_id, y = [], 1, 0
+    site_messages = []
     for msg in sorted(db.messages, key=lambda m: m.frame_id):
         signals = [s for s in msg.signals if s.name not in SKIP_SIGNALS]
         if not signals:
@@ -79,13 +84,17 @@ def build_dashboard(db, title, uid, run=None):
         })
         panel_id += 1
         y += 1
+        site_signals = []
         for i, sig in enumerate(signals):
             x = (i % 2) * PANEL_W
             if i and i % 2 == 0:
                 y += PANEL_H
             panels.append(signal_panel(panel_id, msg, sig, x, y))
+            site_signals.append({"name": sig.name, "unit": sig.unit or "",
+                                 "min": sig.minimum, "max": sig.maximum, "panelId": panel_id})
             panel_id += 1
         y += PANEL_H
+        site_messages.append({"name": msg.name, "frameId": f"0x{msg.frame_id:03X}", "signals": site_signals})
 
     session_var = {
         "name": "session",
@@ -101,7 +110,7 @@ def build_dashboard(db, title, uid, run=None):
         "current": {"text": [run[0]], "value": [run[0]]} if run else {},
         "options": [],
     }
-    return {
+    dashboard = {
         "uid": uid,
         "title": title,
         "tags": ["fsae", "generated"],
@@ -113,6 +122,8 @@ def build_dashboard(db, title, uid, run=None):
         "templating": {"list": [session_var]},
         "panels": panels,
     }
+    site = {"dashboardUid": uid, "dashboardTitle": title, "messages": site_messages}
+    return dashboard, site
 
 
 def main():
@@ -120,17 +131,24 @@ def main():
     p.add_argument("dbc", help="DBC file the data was decoded with")
     p.add_argument("--run", help="logger .bin to open on by default (session + time range)")
     p.add_argument("--out", help="output JSON path (default: visualization/grafana/dashboards/<dbc>-signals.json)")
+    p.add_argument("--signals-out", default=str(REPO_ROOT / "web" / "data" / "signals.json"),
+                   help='signal list for the telemetry site (default: web/data/signals.json; "" to skip)')
     args = p.parse_args()
 
     db = cantools.database.load_file(args.dbc)
     stem = Path(args.dbc).stem
     out = Path(args.out) if args.out else Path(__file__).resolve().parent / "grafana" / "dashboards" / f"{stem}-signals.json"
     run = run_defaults(args.run) if args.run else None
-    dash = build_dashboard(db, title=f"{stem} signals", uid=f"{stem}-signals"[:40], run=run)
+    dash, site = build_dashboard(db, title=f"{stem} signals", uid=f"{stem}-signals"[:40], run=run)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dash, indent=2) + "\n")
     n = sum(1 for panel in dash["panels"] if panel["type"] == "timeseries")
     print(f"wrote {out} ({n} panels)" + (f", opens on {run[0]}" if run else ""))
+    if args.signals_out:
+        site_out = Path(args.signals_out)
+        site_out.parent.mkdir(parents=True, exist_ok=True)
+        site_out.write_text(json.dumps(site, indent=2) + "\n")
+        print(f"wrote {site_out} (signal list for the telemetry site)")
 
 
 if __name__ == "__main__":

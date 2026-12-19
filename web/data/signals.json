@@ -1,0 +1,200 @@
+{
+  "dashboardUid": "fsae_sim-signals",
+  "dashboardTitle": "fsae_sim signals",
+  "messages": [
+    {
+      "name": "Throttle",
+      "frameId": "0x100",
+      "signals": [
+        {
+          "name": "APPS1",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "panelId": 2
+        },
+        {
+          "name": "APPS2",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "panelId": 3
+        }
+      ]
+    },
+    {
+      "name": "Brake",
+      "frameId": "0x101",
+      "signals": [
+        {
+          "name": "BrakeFront",
+          "unit": "bar",
+          "min": 0,
+          "max": 200,
+          "panelId": 5
+        },
+        {
+          "name": "BrakeRear",
+          "unit": "bar",
+          "min": 0,
+          "max": 200,
+          "panelId": 6
+        }
+      ]
+    },
+    {
+      "name": "Steering",
+      "frameId": "0x110",
+      "signals": [
+        {
+          "name": "SteerAngle",
+          "unit": "deg",
+          "min": -180,
+          "max": 180,
+          "panelId": 8
+        },
+        {
+          "name": "SteerRate",
+          "unit": "deg/s",
+          "min": -3000,
+          "max": 3000,
+          "panelId": 9
+        }
+      ]
+    },
+    {
+      "name": "Motor",
+      "frameId": "0x200",
+      "signals": [
+        {
+          "name": "MotorRPM",
+          "unit": "rpm",
+          "min": 0,
+          "max": 20000,
+          "panelId": 11
+        },
+        {
+          "name": "MotorTorque",
+          "unit": "Nm",
+          "min": -200,
+          "max": 200,
+          "panelId": 12
+        }
+      ]
+    },
+    {
+      "name": "MotorTemps",
+      "frameId": "0x210",
+      "signals": [
+        {
+          "name": "MotorTemp",
+          "unit": "degC",
+          "min": -40,
+          "max": 200,
+          "panelId": 14
+        },
+        {
+          "name": "InverterTemp",
+          "unit": "degC",
+          "min": -40,
+          "max": 200,
+          "panelId": 15
+        }
+      ]
+    },
+    {
+      "name": "Pack",
+      "frameId": "0x300",
+      "signals": [
+        {
+          "name": "PackVoltage",
+          "unit": "V",
+          "min": 0,
+          "max": 600,
+          "panelId": 17
+        },
+        {
+          "name": "PackCurrent",
+          "unit": "A",
+          "min": -500,
+          "max": 500,
+          "panelId": 18
+        }
+      ]
+    },
+    {
+      "name": "CellTemps",
+      "frameId": "0x310",
+      "signals": [
+        {
+          "name": "CellTempMax",
+          "unit": "degC",
+          "min": -40,
+          "max": 100,
+          "panelId": 20
+        },
+        {
+          "name": "CellTempMin",
+          "unit": "degC",
+          "min": -40,
+          "max": 100,
+          "panelId": 21
+        }
+      ]
+    },
+    {
+      "name": "WheelSpeeds",
+      "frameId": "0x400",
+      "signals": [
+        {
+          "name": "WheelFL",
+          "unit": "km/h",
+          "min": 0,
+          "max": 127.5,
+          "panelId": 23
+        },
+        {
+          "name": "WheelFR",
+          "unit": "km/h",
+          "min": 0,
+          "max": 127.5,
+          "panelId": 24
+        },
+        {
+          "name": "WheelRL",
+          "unit": "km/h",
+          "min": 0,
+          "max": 127.5,
+          "panelId": 25
+        },
+        {
+          "name": "WheelRR",
+          "unit": "km/h",
+          "min": 0,
+          "max": 127.5,
+          "panelId": 26
+        }
+      ]
+    },
+    {
+      "name": "IMU",
+      "frameId": "0x500",
+      "signals": [
+        {
+          "name": "AccelX",
+          "unit": "g",
+          "min": -5,
+          "max": 5,
+          "panelId": 28
+        },
+        {
+          "name": "AccelY",
+          "unit": "g",
+          "min": -5,
+          "max": 5,
+          "panelId": 29
+        }
+      ]
+    }
+  ]
+}
