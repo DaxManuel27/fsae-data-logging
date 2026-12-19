@@ -13,12 +13,14 @@ Paths are relative to the repo root (`fsae-data-logging/`).
 | `visualization/grafana/dashboards/` | Exported dashboard JSON goes here |
 | `scripts/setup_influx.sh` | Sets up InfluxDB and the InfluxQL (DBRP) mapping; safe to re-run |
 | `scripts/run_grafana.sh` | Runs Grafana with this repo's provisioning |
-| `scripts/start.sh` | Does everything: starts InfluxDB, runs `setup_influx.sh`, stops the Homebrew Grafana service, runs `run_grafana.sh` |
+| `scripts/start.sh` | Does everything: starts InfluxDB, runs `setup_influx.sh`, starts the telemetry site (`web/`, http://localhost:3001) in the background, stops the Homebrew Grafana service, runs `run_grafana.sh` |
+| `scripts/setup_web.sh` | Creates the telemetry site's read-only InfluxDB token and writes `web/.env.local`; safe to re-run |
+| `scripts/run_web.sh` | Runs the telemetry site on its own (see `web/README.md`) |
 
 ### Day to day
 
 ```sh
-scripts/start.sh    # from the repo root; Ctrl-C stops Grafana
+scripts/start.sh    # from the repo root; Ctrl-C stops Grafana and the telemetry site
 ```
 
 To go back to the plain Homebrew Grafana afterwards: `brew services start grafana`.
