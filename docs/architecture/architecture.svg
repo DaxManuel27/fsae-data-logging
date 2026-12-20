@@ -3,7 +3,7 @@
 <style>.bg{fill:#ffffff}.reg{fill:#f4f7f8;stroke:#b9c6ce;stroke-width:1.5;stroke-dasharray:7 5}.rl{fill:#121212;font-size:22px;font-weight:700}.t{fill:#121212;font-size:18px;font-weight:600}.k{fill:#4d5559;font-size:14px}.el{fill:#121212;font-size:15px;font-weight:600}.e-data{fill:none;stroke:#121212;stroke-width:2.2}.ah-data{fill:#121212}.e-cfg{fill:none;stroke:#b7791f;stroke-width:2.2;stroke-dasharray:7 5}.ah-cfg{fill:#b7791f}.n-hw{fill:#fdecea;stroke:#e3120b;stroke-width:2}.n-sw{fill:#e3ecf0;stroke:#2e6f8e;stroke-width:2}.n-data{fill:#ffffff;stroke:#121212;stroke-width:2}.n-cfg{fill:#fbf1dc;stroke:#b7791f;stroke-width:2}.n-ext{fill:#f1f1f1;stroke:#6b7378;stroke-width:2}</style>
 <rect class="bg" width="1300" height="610"/>
 <rect class="reg" x="290" y="40" width="320" height="480" rx="12"/><text class="rl" x="450.0" y="80" text-anchor="middle">Raspberry Pi 5</text>
-<rect class="reg" x="670" y="40" width="625" height="480" rx="12"/><text class="rl" x="982.5" y="80" text-anchor="middle">Pit laptop</text>
+<rect class="reg" x="670" y="40" width="625" height="480" rx="12"/><text class="rl" x="982.5" y="80" text-anchor="middle">Laptop</text>
 <polyline class="e-data" points="240,145 315,145" marker-end="url(#a-data)"/>
 <polyline class="e-data" points="240,252 265,252 265,165 315,165" marker-end="url(#a-data)"/>
 <polyline class="e-data" points="240,352 315,352" marker-end="url(#a-data)"/>
