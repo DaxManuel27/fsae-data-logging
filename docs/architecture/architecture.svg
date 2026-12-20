@@ -13,31 +13,23 @@
 <polyline class="e-data" points="585,452 640,452 640,152 695,152" marker-end="url(#a-data)"/>
 <polyline class="e-data" points="640,252 695,252" marker-end="url(#a-data)"/>
 <polyline class="e-data" points="825,284 825,320" marker-end="url(#a-data)"/>
-<polyline class="e-data" points="955,352 995,352" marker-end="url(#a-data)"/>
-<polyline class="e-data" points="825,384 825,452 995,452" marker-end="url(#a-data)"/>
-<polyline class="e-cfg" points="995,152 975,152 975,245 955,245" marker-end="url(#a-cfg)"/>
-<polyline class="e-cfg" points="1125,184 1125,220" marker-end="url(#a-cfg)"/>
-<polyline class="e-cfg" points="1125,284 1125,320" marker-end="url(#a-cfg)"/>
-<polyline class="e-cfg" points="1255,252 1268,252 1268,452 1255,452" marker-end="url(#a-cfg)"/>
+<polyline class="e-data" points="955,352 975,352 975,302 995,302" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="975,352 975,402 995,402" marker-end="url(#a-data)"/>
 <rect class="n-ext" x="20" y="120" width="220" height="64" rx="8"/><text class="t" x="130.0" y="158.0" text-anchor="middle">Car CAN bus</text>
 <rect class="n-ext" x="20" y="220" width="220" height="64" rx="8"/><text class="t" x="130.0" y="258.0" text-anchor="middle">HIL test bench</text>
 <rect class="n-ext" x="20" y="320" width="220" height="64" rx="8"/><text class="t" x="130.0" y="358.0" text-anchor="middle">SIL test script</text>
-<rect class="n-hw" x="315" y="120" width="270" height="64" rx="8"/><text class="t" x="450.0" y="158.0" text-anchor="middle">CAN HAT (MCP2515)</text>
+<rect class="n-hw" x="315" y="120" width="270" height="64" rx="8"/><text class="t" x="450.0" y="158.0" text-anchor="middle">RS485 CAN HAT</text>
 <rect class="n-sw" x="315" y="220" width="270" height="64" rx="8"/><text class="t" x="450.0" y="258.0" text-anchor="middle">SocketCAN driver</text>
 <rect class="n-sw" x="315" y="320" width="270" height="64" rx="8"/><text class="t" x="450.0" y="358.0" text-anchor="middle">CAN Logger (Rust)</text>
 <rect class="n-data" x="315" y="420" width="270" height="64" rx="8"/><text class="t" x="450.0" y="458.0" text-anchor="middle">Binary files</text>
 <rect class="n-sw" x="695" y="120" width="260" height="64" rx="8"/><text class="t" x="825.0" y="158.0" text-anchor="middle">Log Verifier</text>
 <rect class="n-sw" x="695" y="220" width="260" height="64" rx="8"/><text class="t" x="825.0" y="258.0" text-anchor="middle">CAN Decoder</text>
 <rect class="n-data" x="695" y="320" width="260" height="64" rx="8"/><text class="t" x="825.0" y="358.0" text-anchor="middle">InfluxDB</text>
-<rect class="n-cfg" x="995" y="120" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="158.0" text-anchor="middle">CAN Database (DBC)</text>
-<rect class="n-sw" x="995" y="220" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="258.0" text-anchor="middle">Dashboard Generator</text>
-<rect class="n-sw" x="995" y="320" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="358.0" text-anchor="middle">Grafana Dashboards</text>
-<rect class="n-sw" x="995" y="420" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="458.0" text-anchor="middle">Telemetry Website</text>
+<rect class="n-sw" x="995" y="270" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="308.0" text-anchor="middle">Grafana Dashboards</text>
+<rect class="n-sw" x="995" y="370" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="408.0" text-anchor="middle">Telemetry Website</text>
 <rect class="n-ext" x="20" y="560" width="26" height="18" rx="3"/><text class="k" x="54" y="574">Test / vehicle source</text>
 <rect class="n-hw" x="256.2" y="560" width="26" height="18" rx="3"/><text class="k" x="290.2" y="574">Hardware</text>
 <rect class="n-sw" x="385.79999999999995" y="560" width="26" height="18" rx="3"/><text class="k" x="419.79999999999995" y="574">Software</text>
 <rect class="n-data" x="515.4" y="560" width="26" height="18" rx="3"/><text class="k" x="549.4" y="574">Data store</text>
-<rect class="n-cfg" x="661.4" y="560" width="26" height="18" rx="3"/><text class="k" x="695.4" y="574">Shared definition</text>
-<line class="e-data" x1="864.8" y1="569" x2="904.8" y2="569" marker-end="url(#a-data)"/><text class="k" x="914.8" y="574">Data flow</text>
-<line class="e-cfg" x1="1018.5999999999999" y1="569" x2="1058.6" y2="569" marker-end="url(#a-cfg)"/><text class="k" x="1068.6" y="574">Config dependency</text>
+<line class="e-data" x1="661.4" y1="569" x2="701.4" y2="569" marker-end="url(#a-data)"/><text class="k" x="711.4" y="574">Data flow</text>
 </svg>
