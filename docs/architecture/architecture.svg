@@ -25,7 +25,7 @@
 <rect class="n-hw" x="315" y="120" width="270" height="64" rx="8"/><text class="t" x="450.0" y="158.0" text-anchor="middle">CAN HAT (MCP2515)</text>
 <rect class="n-sw" x="315" y="220" width="270" height="64" rx="8"/><text class="t" x="450.0" y="258.0" text-anchor="middle">SocketCAN driver</text>
 <rect class="n-sw" x="315" y="320" width="270" height="64" rx="8"/><text class="t" x="450.0" y="358.0" text-anchor="middle">CAN Logger (Rust)</text>
-<rect class="n-data" x="315" y="420" width="270" height="64" rx="8"/><text class="t" x="450.0" y="458.0" text-anchor="middle">Binary log files</text>
+<rect class="n-data" x="315" y="420" width="270" height="64" rx="8"/><text class="t" x="450.0" y="458.0" text-anchor="middle">Binary files</text>
 <rect class="n-sw" x="695" y="120" width="260" height="64" rx="8"/><text class="t" x="825.0" y="158.0" text-anchor="middle">Log Verifier</text>
 <rect class="n-sw" x="695" y="220" width="260" height="64" rx="8"/><text class="t" x="825.0" y="258.0" text-anchor="middle">CAN Decoder</text>
 <rect class="n-data" x="695" y="320" width="260" height="64" rx="8"/><text class="t" x="825.0" y="358.0" text-anchor="middle">InfluxDB</text>
