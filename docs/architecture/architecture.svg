@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 610" role="img" aria-label="FSAE CAN data logger architecture: the car CAN bus and HIL bench feed a CAN HAT on a Raspberry Pi 5, a Rust logger writes binary logs, and a pit laptop decodes them with the DBC into InfluxDB for Grafana and a telemetry website." font-family="Inter, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 540" role="img" aria-label="FSAE CAN data logger architecture: the car CAN bus and HIL bench feed a CAN HAT on a Raspberry Pi 5, a Rust logger writes binary logs, and a pit laptop decodes them with the DBC into InfluxDB for Grafana and a telemetry website." font-family="Inter, system-ui, sans-serif">
 <defs><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-data"/></marker><marker id="a-cfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-cfg"/></marker></defs>
 <style>.bg{fill:#ffffff}.reg{fill:#f4f7f8;stroke:#b9c6ce;stroke-width:1.5;stroke-dasharray:7 5}.rl{fill:#121212;font-size:22px;font-weight:700}.t{fill:#121212;font-size:18px;font-weight:600}.k{fill:#4d5559;font-size:14px}.el{fill:#121212;font-size:15px;font-weight:600}.e-data{fill:none;stroke:#121212;stroke-width:2.2}.ah-data{fill:#121212}.e-cfg{fill:none;stroke:#b7791f;stroke-width:2.2;stroke-dasharray:7 5}.ah-cfg{fill:#b7791f}.n-hw{fill:#fdecea;stroke:#e3120b;stroke-width:2}.n-sw{fill:#e3ecf0;stroke:#2e6f8e;stroke-width:2}.n-data{fill:#ffffff;stroke:#121212;stroke-width:2}.n-cfg{fill:#fbf1dc;stroke:#b7791f;stroke-width:2}.n-ext{fill:#f1f1f1;stroke:#6b7378;stroke-width:2}</style>
-<rect class="bg" width="1300" height="610"/>
+<rect class="bg" width="1300" height="540"/>
 <rect class="reg" x="290" y="40" width="320" height="480" rx="12"/><text class="rl" x="450.0" y="80" text-anchor="middle">Raspberry Pi 5</text>
 <rect class="reg" x="670" y="40" width="625" height="480" rx="12"/><text class="rl" x="982.5" y="80" text-anchor="middle">Laptop</text>
 <polyline class="e-data" points="240,145 315,145" marker-end="url(#a-data)"/>
@@ -28,9 +28,4 @@
 <rect class="n-data" x="695" y="320" width="260" height="64" rx="8"/><text class="t" x="825.0" y="358.0" text-anchor="middle"><tspan x="825.0" dy="0">InfluxDB</tspan></text>
 <rect class="n-sw" x="995" y="270" width="285" height="64" rx="8"/><text class="t" x="1137.5" y="308.0" text-anchor="middle"><tspan x="1137.5" dy="0">Grafana Dashboards</tspan></text>
 <rect class="n-sw" x="995" y="370" width="285" height="64" rx="8"/><text class="t" x="1137.5" y="397.0" text-anchor="middle"><tspan x="1137.5" dy="0">UNB Formula Racing</tspan><tspan x="1137.5" dy="22">Dashboard</tspan></text>
-<rect class="n-ext" x="20" y="560" width="26" height="18" rx="3"/><text class="k" x="54" y="574">Test / vehicle source</text>
-<rect class="n-hw" x="256.2" y="560" width="26" height="18" rx="3"/><text class="k" x="290.2" y="574">Hardware</text>
-<rect class="n-sw" x="385.79999999999995" y="560" width="26" height="18" rx="3"/><text class="k" x="419.79999999999995" y="574">Software</text>
-<rect class="n-data" x="515.4" y="560" width="26" height="18" rx="3"/><text class="k" x="549.4" y="574">Data store</text>
-<line class="e-data" x1="661.4" y1="569" x2="701.4" y2="569" marker-end="url(#a-data)"/><text class="k" x="711.4" y="574">Data flow</text>
 </svg>
