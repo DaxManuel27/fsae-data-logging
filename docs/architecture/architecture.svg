@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 540" role="img" aria-label="FSAE CAN data logger architecture: the car CAN bus and HIL bench feed a CAN HAT on a Raspberry Pi 5, a Rust logger writes binary logs, and a pit laptop decodes them with the DBC into InfluxDB for Grafana and a telemetry website." font-family="Inter, system-ui, sans-serif">
+<defs><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-data"/></marker><marker id="a-cfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-cfg"/></marker></defs>
+<style>.bg{fill:#ffffff}.reg{fill:#f4f7f8;stroke:#b9c6ce;stroke-width:1.5;stroke-dasharray:7 5}.rl{fill:#121212;font-size:22px;font-weight:700}.t{fill:#121212;font-size:18px;font-weight:600}.k{fill:#4d5559;font-size:14px}.el{fill:#121212;font-size:15px;font-weight:600}.e-data{fill:none;stroke:#121212;stroke-width:2.2}.ah-data{fill:#121212}.e-cfg{fill:none;stroke:#b7791f;stroke-width:2.2;stroke-dasharray:7 5}.ah-cfg{fill:#b7791f}.n-hw{fill:#fdecea;stroke:#e3120b;stroke-width:2}.n-sw{fill:#e3ecf0;stroke:#2e6f8e;stroke-width:2}.n-data{fill:#ffffff;stroke:#121212;stroke-width:2}.n-cfg{fill:#fbf1dc;stroke:#b7791f;stroke-width:2}.n-ext{fill:#f1f1f1;stroke:#6b7378;stroke-width:2}</style>
+<rect class="bg" width="1300" height="540"/>
+<rect class="reg" x="290" y="40" width="320" height="480" rx="12"/><text class="rl" x="450.0" y="80" text-anchor="middle">Raspberry Pi 5</text>
+<rect class="reg" x="670" y="40" width="625" height="480" rx="12"/><text class="rl" x="982.5" y="80" text-anchor="middle">Laptop</text>
+<polyline class="e-data" points="240,145 315,145" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="240,252 265,252 265,165 315,165" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="240,352 315,352" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,184 450,220" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,284 450,320" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,384 450,420" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="585,452 640,452 640,152 695,152" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="640,252 695,252" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="825,284 825,320" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="955,352 975,352 975,302 995,302" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="975,352 975,402 995,402" marker-end="url(#a-data)"/>
+<text class="el" transform="translate(632,352) rotate(-90)" text-anchor="middle">SD Card</text>
+<rect class="n-ext" x="20" y="120" width="220" height="64" rx="8"/><text class="t" x="130.0" y="158.0" text-anchor="middle"><tspan x="130.0" dy="0">Car CAN bus</tspan></text>
+<rect class="n-ext" x="20" y="220" width="220" height="64" rx="8"/><text class="t" x="130.0" y="258.0" text-anchor="middle"><tspan x="130.0" dy="0">HIL test bench</tspan></text>
+<rect class="n-ext" x="20" y="320" width="220" height="64" rx="8"/><text class="t" x="130.0" y="358.0" text-anchor="middle"><tspan x="130.0" dy="0">SIL test script</tspan></text>
+<rect class="n-hw" x="315" y="120" width="270" height="64" rx="8"/><text class="t" x="450.0" y="158.0" text-anchor="middle"><tspan x="450.0" dy="0">RS485 CAN HAT</tspan></text>
+<rect class="n-sw" x="315" y="220" width="270" height="64" rx="8"/><text class="t" x="450.0" y="258.0" text-anchor="middle"><tspan x="450.0" dy="0">SocketCAN</tspan></text>
+<rect class="n-sw" x="315" y="320" width="270" height="64" rx="8"/><text class="t" x="450.0" y="358.0" text-anchor="middle"><tspan x="450.0" dy="0">CAN Logger</tspan></text>
+<rect class="n-data" x="315" y="420" width="270" height="64" rx="8"/><text class="t" x="450.0" y="458.0" text-anchor="middle"><tspan x="450.0" dy="0">Binary files</tspan></text>
+<rect class="n-sw" x="695" y="120" width="260" height="64" rx="8"/><text class="t" x="825.0" y="158.0" text-anchor="middle"><tspan x="825.0" dy="0">Binary Log Verification</tspan></text>
+<rect class="n-sw" x="695" y="220" width="260" height="64" rx="8"/><text class="t" x="825.0" y="258.0" text-anchor="middle"><tspan x="825.0" dy="0">CAN Decoder</tspan></text>
+<rect class="n-data" x="695" y="320" width="260" height="64" rx="8"/><text class="t" x="825.0" y="358.0" text-anchor="middle"><tspan x="825.0" dy="0">InfluxDB</tspan></text>
+<rect class="n-sw" x="995" y="270" width="285" height="64" rx="8"/><text class="t" x="1137.5" y="308.0" text-anchor="middle"><tspan x="1137.5" dy="0">Grafana Dashboards</tspan></text>
+<rect class="n-sw" x="995" y="370" width="285" height="64" rx="8"/><text class="t" x="1137.5" y="397.0" text-anchor="middle"><tspan x="1137.5" dy="0">UNB Formula Racing</tspan><tspan x="1137.5" dy="22">Dashboard</tspan></text>
+</svg>
