@@ -1,118 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 1500 740" role="img" aria-label="FSAE CAN data logger architecture: CAN nodes feed a Raspberry Pi 5 logger that writes .bin files, which a pit laptop decodes with the DBC into InfluxDB for Grafana and the telemetry site." font-family="Inter, system-ui, sans-serif">
-<defs><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-data"/></marker><marker id="a-cfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-cfg"/></marker><marker id="a-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-link"/></marker><marker id="a-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-plan"/></marker></defs>
-<style>.bg{fill:#ffffff}.reg{fill:#f4f7f8;stroke:#c3cfd6;stroke-width:1.2;stroke-dasharray:6 5}.rl{fill:#4d5559;font-size:13px;font-weight:600}.t{fill:#121212;font-size:15px;font-weight:700}.s{fill:#4d5559;font-size:12px}.lbl{fill:#4d5559;font-size:11px}.busl{stroke:#121212;stroke-width:6;stroke-linecap:round}.e-bus{fill:none;stroke:#121212;stroke-width:3}.e-data{fill:none;stroke:#121212;stroke-width:1.6}.ah-data{fill:#121212}.e-cfg{fill:none;stroke:#b7791f;stroke-width:1.6;stroke-dasharray:6 4}.ah-cfg{fill:#b7791f}.e-link{fill:none;stroke:#4d5559;stroke-width:1.2;stroke-dasharray:2 3}.ah-link{fill:#4d5559}.e-plan{fill:none;stroke:#8a9398;stroke-width:1.4;stroke-dasharray:3 4}.ah-plan{fill:#8a9398}.n-hw{fill:#fdecea;stroke:#e3120b;stroke-width:1.8}.n-sw{fill:#e3ecf0;stroke:#2e6f8e;stroke-width:1.8}.n-data{fill:#ffffff;stroke:#121212;stroke-width:1.8}.n-cfg{fill:#fbf1dc;stroke:#b7791f;stroke-width:1.8}.plan{stroke-dasharray:6 4;stroke:#8a9398;fill-opacity:.55}</style>
-<rect class="bg" x="0" y="0" width="1500" height="790"/>
-<rect class="reg" x="20" y="60" width="300" height="600" rx="10"/><text class="rl" x="34" y="84">CAN bus nodes (car or bench)</text>
-<rect class="reg" x="370" y="60" width="400" height="600" rx="10"/><text class="rl" x="384" y="84">Raspberry Pi 5 (on the car)</text>
-<rect class="reg" x="820" y="60" width="670" height="600" rx="10"/><text class="rl" x="834" y="84">Laptop in the pit (macOS)</text>
-<line class="busl" x1="345" y1="100" x2="345" y2="400"/>
-<text class="lbl" transform="translate(359,300) rotate(-90)" text-anchor="middle">CAN bus, 500 kbit/s, 120 Ω each end</text>
-<polyline class="e-bus" points="300,136 345,136"/>
-<polyline class="e-bus" points="300,235 345,235"/>
-<polyline class="e-bus" points="300,334 345,334"/>
-<polyline class="e-data" points="170,420 170,370" marker-end="url(#a-data)"/>
-<text class="lbl" x="178" y="400" text-anchor="start">can1 frames</text>
-<polyline class="e-data" points="345,136 395,136" marker-end="url(#a-data)"/>
-<polyline class="e-data" points="570,172 570,212" marker-end="url(#a-data)"/>
-<text class="lbl" x="578" y="196" text-anchor="start">SPI, IRQ on GPIO25</text>
-<polyline class="e-data" points="570,284 570,324" marker-end="url(#a-data)"/>
-<text class="lbl" x="578" y="308" text-anchor="start">timestamped frames</text>
-<polyline class="e-data" points="570,410 570,450" marker-end="url(#a-data)"/>
-<text class="lbl" x="578" y="434" text-anchor="start">append records</text>
-<polyline class="e-data" points="745,486 795,486 795,136 845,136" marker-end="url(#a-data)"/>
-<text class="lbl" x="808" y="370" text-anchor="middle" transform="rotate(-90 808 370)">copy .bin files (rsync / USB)</text>
-<polyline class="e-data" points="795,255 845,255" marker-end="url(#a-data)"/>
-<polyline class="e-data" points="990,298 990,338" marker-end="url(#a-data)"/>
-<text class="lbl" x="998" y="322" text-anchor="start">line-protocol writes</text>
-<polyline class="e-data" points="1135,381 1165,381" marker-end="url(#a-data)"/>
-<polyline class="e-data" points="1135,410 1150,410 1150,507 1165,507" marker-end="url(#a-data)"/>
-<text class="lbl" x="1146" y="458" text-anchor="middle" transform="rotate(-90 1146 458)">query</text>
-<polyline class="e-cfg" points="1165,136 1150,136 1150,240 1135,240" marker-end="url(#a-cfg)"/>
-<polyline class="e-cfg" points="1310,172 1310,212" marker-end="url(#a-cfg)"/>
-<text class="lbl" x="1318" y="196" text-anchor="start">reads</text>
-<polyline class="e-cfg" points="1310,298 1310,338" marker-end="url(#a-cfg)"/>
-<text class="lbl" x="1318" y="322" text-anchor="start">dashboard JSON</text>
-<polyline class="e-cfg" points="1455,255 1468,255 1468,507 1455,507" marker-end="url(#a-cfg)"/>
-<text class="lbl" x="1484" y="381" text-anchor="middle" transform="rotate(-90 1484 381)">signals.json</text>
-<polyline class="e-link" points="1310,464 1310,424" marker-end="url(#a-link)"/>
-<text class="lbl" x="1318" y="448" text-anchor="start">&quot;Open in Grafana&quot; links</text>
-<polyline class="e-plan" points="990,464 990,424" marker-end="url(#a-plan)"/>
-<text class="lbl" x="998" y="448" text-anchor="start">live writes</text>
-<rect class="n-hw" x="40" y="100" width="260" height="72" rx="6"/>
-<text class="t" x="54" y="125">Car ECUs</text>
-<text class="s" x="54" y="146">BMS, inverter, VCU (real car only)</text>
-<rect class="n-hw" x="40" y="192" width="260" height="86" rx="6"/>
-<text class="t" x="54" y="217">ESP32 throttle node</text>
-<text class="s" x="54" y="238">SN65HVD230 transceiver, pot on GPIO34</text>
-<text class="s" x="54" y="256">sends 0x100 Throttle at 100 Hz</text>
-<rect class="n-hw" x="40" y="298" width="260" height="72" rx="6"/>
-<text class="t" x="54" y="323">USB-CAN adapter</text>
-<text class="s" x="54" y="344">gs_usb / candleLight, can1</text>
-<rect class="n-sw" x="40" y="420" width="260" height="86" rx="6"/>
-<text class="t" x="54" y="445">can_sender.py</text>
-<text class="s" x="54" y="466">car simulator, python-can</text>
-<text class="s" x="54" y="484">9 DBC messages at 50 to 100 Hz</text>
-<rect class="n-sw" x="40" y="540" width="260" height="96" rx="6"/>
-<text class="t" x="54" y="565">Desk dev: Lima VM &quot;can&quot;</text>
-<text class="s" x="54" y="586">vcan0 virtual bus replaces HAT + adapter</text>
-<text class="s" x="54" y="604">run_sim.sh runs sender + logger here</text>
-<rect class="n-hw" x="395" y="100" width="350" height="72" rx="6"/>
-<text class="t" x="409" y="125">Waveshare RS485 CAN HAT</text>
-<text class="s" x="409" y="146">MCP2515, 12 MHz crystal, 120 Ω on board</text>
-<rect class="n-sw" x="395" y="212" width="350" height="72" rx="6"/>
-<text class="t" x="409" y="237">Linux SocketCAN</text>
-<text class="s" x="409" y="258">mcp251x driver, can0 (listen-only on the car)</text>
-<rect class="n-sw" x="395" y="324" width="350" height="86" rx="6"/>
-<text class="t" x="409" y="349">can_logger (Rust)</text>
-<text class="s" x="409" y="370">socketcan crate, 24-byte records</text>
-<text class="s" x="409" y="388">flush every 100 ms, one file per run</text>
-<rect class="n-data" x="395" y="450" width="350" height="72" rx="6"/>
-<text class="t" x="409" y="475">Run files on microSD</text>
-<text class="s" x="409" y="496">logs/can_YYYYMMDD_HHMMSS.bin</text>
-<rect class="n-hw plan" x="395" y="562" width="350" height="72" rx="6"/>
-<text class="t" x="409" y="587">Power and clock (planned)</text>
-<text class="s" x="409" y="608">GLV, buck to 5 V / 5 A, UPS hold-up, RTC cell</text>
-<rect class="n-sw" x="845" y="100" width="290" height="72" rx="6"/>
-<text class="t" x="859" y="125">verify_log.py</text>
-<text class="s" x="859" y="146">checks sequence counters and gaps</text>
-<rect class="n-sw" x="845" y="212" width="290" height="86" rx="6"/>
-<text class="t" x="859" y="237">bin_to_influx.py</text>
-<text class="s" x="859" y="258">numpy + cantools decode with the DBC</text>
-<text class="s" x="859" y="276">record layout must match main.rs</text>
-<rect class="n-data" x="845" y="338" width="290" height="86" rx="6"/>
-<text class="t" x="859" y="363">InfluxDB 2</text>
-<text class="s" x="859" y="384">org fsae, bucket car</text>
-<text class="s" x="859" y="402">one measurement per message</text>
-<rect class="n-sw plan" x="845" y="464" width="290" height="72" rx="6"/>
-<text class="t" x="859" y="489">Live telemetry (planned)</text>
-<text class="s" x="859" y="510">radio, MQTT, Telegraf into same bucket</text>
-<rect class="n-cfg" x="1165" y="100" width="290" height="72" rx="6"/>
-<text class="t" x="1179" y="125">fsae_sim.dbc</text>
-<text class="s" x="1179" y="146">message and signal definitions</text>
-<text class="s" x="1179" y="164">also fixes sender and ESP32 frames</text>
-<rect class="n-sw" x="1165" y="212" width="290" height="86" rx="6"/>
-<text class="t" x="1179" y="237">make_dashboard.py</text>
-<text class="s" x="1179" y="258">writes Grafana dashboard JSON</text>
-<text class="s" x="1179" y="276">and web/data/signals.json</text>
-<rect class="n-sw" x="1165" y="338" width="290" height="86" rx="6"/>
-<text class="t" x="1179" y="363">Grafana</text>
-<text class="s" x="1179" y="384">port 3000, provisioned datasource</text>
-<text class="s" x="1179" y="402">and dashboards from the repo</text>
-<rect class="n-sw" x="1165" y="464" width="290" height="86" rx="6"/>
-<text class="t" x="1179" y="489">Telemetry site (Next.js)</text>
-<text class="s" x="1179" y="510">port 3001, uPlot charts</text>
-<text class="s" x="1179" y="528">read-only InfluxDB token</text>
-<rect class="n-sw" x="845" y="574" width="610" height="62" rx="6"/>
-<text class="t" x="859" y="599">Orchestration scripts</text>
-<text class="s" x="859" y="620">start.sh, run_all.sh, run_sim.sh, setup_influx.sh bring up InfluxDB, Grafana, site, VM</text>
-<text class="rl" x="20" y="692">Key</text>
-<rect class="n-hw" x="20" y="700" width="28" height="18" rx="3"/><text class="s" x="56" y="714">Hardware</text>
-<rect class="n-sw" x="170" y="700" width="28" height="18" rx="3"/><text class="s" x="206" y="714">Software</text>
-<rect class="n-data" x="320" y="700" width="28" height="18" rx="3"/><text class="s" x="356" y="714">Data store</text>
-<rect class="n-cfg" x="470" y="700" width="28" height="18" rx="3"/><text class="s" x="506" y="714">Shared definition</text>
-<rect class="n-sw plan" x="620" y="700" width="28" height="18" rx="3"/><text class="s" x="656" y="714">Planned</text>
-<line class="e-data" x1="20" y1="750" x2="60" y2="750" marker-end="url(#a-data)"/><text class="s" x="70" y="754">Data flow</text>
-<line class="e-cfg" x1="190" y1="750" x2="230" y2="750" marker-end="url(#a-cfg)"/><text class="s" x="240" y="754">Generated from / reads definitions</text>
-<line class="e-link" x1="470" y1="750" x2="510" y2="750" marker-end="url(#a-link)"/><text class="s" x="520" y="754">Hyperlink</text>
-<line class="e-plan" x1="620" y1="750" x2="660" y2="750" marker-end="url(#a-plan)"/><text class="s" x="670" y="754">Planned data flow</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 610" role="img" aria-label="FSAE CAN data logger architecture: the car CAN bus and HIL bench feed a CAN HAT on a Raspberry Pi 5, a Rust logger writes binary logs, and a pit laptop decodes them with the DBC into InfluxDB for Grafana and a telemetry website." font-family="Inter, system-ui, sans-serif">
+<defs><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-data"/></marker><marker id="a-cfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-cfg"/></marker></defs>
+<style>.bg{fill:#ffffff}.reg{fill:#f4f7f8;stroke:#b9c6ce;stroke-width:1.5;stroke-dasharray:7 5}.rl{fill:#121212;font-size:22px;font-weight:700}.t{fill:#121212;font-size:18px;font-weight:600}.k{fill:#4d5559;font-size:14px}.e-data{fill:none;stroke:#121212;stroke-width:2.2}.ah-data{fill:#121212}.e-cfg{fill:none;stroke:#b7791f;stroke-width:2.2;stroke-dasharray:7 5}.ah-cfg{fill:#b7791f}.n-hw{fill:#fdecea;stroke:#e3120b;stroke-width:2}.n-sw{fill:#e3ecf0;stroke:#2e6f8e;stroke-width:2}.n-data{fill:#ffffff;stroke:#121212;stroke-width:2}.n-cfg{fill:#fbf1dc;stroke:#b7791f;stroke-width:2}.n-ext{fill:#f1f1f1;stroke:#6b7378;stroke-width:2}</style>
+<rect class="bg" width="1300" height="610"/>
+<rect class="reg" x="290" y="40" width="320" height="480" rx="12"/><text class="rl" x="450.0" y="80" text-anchor="middle">Raspberry Pi 5</text>
+<rect class="reg" x="670" y="40" width="610" height="480" rx="12"/><text class="rl" x="975.0" y="80" text-anchor="middle">Pit laptop</text>
+<polyline class="e-data" points="240,145 315,145" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="240,252 265,252 265,165 315,165" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="240,352 315,352" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,184 450,220" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,284 450,320" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="450,384 450,420" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="585,452 640,452 640,152 695,152" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="640,252 695,252" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="825,284 825,320" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="955,352 995,352" marker-end="url(#a-data)"/>
+<polyline class="e-data" points="825,384 825,452 995,452" marker-end="url(#a-data)"/>
+<polyline class="e-cfg" points="995,152 975,152 975,245 955,245" marker-end="url(#a-cfg)"/>
+<polyline class="e-cfg" points="1125,184 1125,220" marker-end="url(#a-cfg)"/>
+<polyline class="e-cfg" points="1125,284 1125,320" marker-end="url(#a-cfg)"/>
+<polyline class="e-cfg" points="1255,252 1268,252 1268,452 1255,452" marker-end="url(#a-cfg)"/>
+<rect class="n-ext" x="20" y="120" width="220" height="64" rx="8"/><text class="t" x="130.0" y="158.0" text-anchor="middle">Car CAN bus</text>
+<rect class="n-ext" x="20" y="220" width="220" height="64" rx="8"/><text class="t" x="130.0" y="258.0" text-anchor="middle">HIL test bench</text>
+<rect class="n-ext" x="20" y="320" width="220" height="64" rx="8"/><text class="t" x="130.0" y="358.0" text-anchor="middle">SIL test script</text>
+<rect class="n-hw" x="315" y="120" width="270" height="64" rx="8"/><text class="t" x="450.0" y="158.0" text-anchor="middle">CAN HAT (MCP2515)</text>
+<rect class="n-sw" x="315" y="220" width="270" height="64" rx="8"/><text class="t" x="450.0" y="258.0" text-anchor="middle">SocketCAN driver</text>
+<rect class="n-sw" x="315" y="320" width="270" height="64" rx="8"/><text class="t" x="450.0" y="358.0" text-anchor="middle">CAN Logger (Rust)</text>
+<rect class="n-data" x="315" y="420" width="270" height="64" rx="8"/><text class="t" x="450.0" y="458.0" text-anchor="middle">Binary log files</text>
+<rect class="n-sw" x="695" y="120" width="260" height="64" rx="8"/><text class="t" x="825.0" y="158.0" text-anchor="middle">Log Verifier</text>
+<rect class="n-sw" x="695" y="220" width="260" height="64" rx="8"/><text class="t" x="825.0" y="258.0" text-anchor="middle">CAN Decoder</text>
+<rect class="n-data" x="695" y="320" width="260" height="64" rx="8"/><text class="t" x="825.0" y="358.0" text-anchor="middle">InfluxDB</text>
+<rect class="n-cfg" x="995" y="120" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="158.0" text-anchor="middle">CAN Database (DBC)</text>
+<rect class="n-sw" x="995" y="220" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="258.0" text-anchor="middle">Dashboard Generator</text>
+<rect class="n-sw" x="995" y="320" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="358.0" text-anchor="middle">Grafana Dashboards</text>
+<rect class="n-sw" x="995" y="420" width="260" height="64" rx="8"/><text class="t" x="1125.0" y="458.0" text-anchor="middle">Telemetry Website</text>
+<rect class="n-ext" x="20" y="560" width="26" height="18" rx="3"/><text class="k" x="54" y="574">Test / vehicle source</text>
+<rect class="n-hw" x="256.2" y="560" width="26" height="18" rx="3"/><text class="k" x="290.2" y="574">Hardware</text>
+<rect class="n-sw" x="385.79999999999995" y="560" width="26" height="18" rx="3"/><text class="k" x="419.79999999999995" y="574">Software</text>
+<rect class="n-data" x="515.4" y="560" width="26" height="18" rx="3"/><text class="k" x="549.4" y="574">Data store</text>
+<rect class="n-cfg" x="661.4" y="560" width="26" height="18" rx="3"/><text class="k" x="695.4" y="574">Shared definition</text>
+<line class="e-data" x1="864.8" y1="569" x2="904.8" y2="569" marker-end="url(#a-data)"/><text class="k" x="914.8" y="574">Data flow</text>
+<line class="e-cfg" x1="1018.5999999999999" y1="569" x2="1058.6" y2="569" marker-end="url(#a-cfg)"/><text class="k" x="1068.6" y="574">Config dependency</text>
 </svg>
